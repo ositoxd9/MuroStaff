@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuroStaff - Muro de Trabajadores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-light text-dark d-flex flex-column min-vh-100">
+    <header class="container-fluid bg-primary text-white py-4 px-3 shadow-sm">
+        <nav class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3" aria-label="Navegación principal">
+            <section class="text-center text-md-start">
+                <h1 class="h3 fw-bold m-0">MuroStaff</h1>
+                <p id="bienvenidaUsuario" class="mb-0 small"></p>
+            </section>
+            <section class="d-flex flex-wrap gap-2" aria-label="Controles de accesibilidad y sesión">
+                <button type="button" id="btnModoOscuro" class="btn btn-outline-light btn-sm fw-semibold" onclick="cambiarModoOscuro()">Modo oscuro</button>
+                <button type="button" id="btnTamanoLetra" class="btn btn-light btn-sm fw-semibold text-primary" onclick="cambiarTamanoLetra()">Letra grande</button>
+                <button type="button" id="btnAltoContraste" class="btn btn-outline-light btn-sm fw-semibold" onclick="cambiarAltoContraste()">Alto contraste</button>
+                <button type="button" id="btnEspaciado" class="btn btn-outline-light btn-sm fw-semibold" onclick="cambiarEspaciadoTexto()">Espaciado texto</button>
+                <button type="button" class="btn btn-danger btn-sm fw-semibold px-3" onclick="cerrarSesion()">Cerrar sesión</button>
+            </section>
+        </nav>
+    </header>
+
+    <main class="container my-5 flex-grow-1">
+        <section id="panelFormulario" class="card border-0 shadow-sm rounded-4 mb-5 bg-white text-dark">
+            <article class="card-body p-4">
+                <h2 id="tituloFormulario" class="h5 fw-bold text-primary mb-3">Publicar / Editar Trabajador</h2>
+                <form>
+                    <fieldset class="row g-3 align-items-end border-0 p-0">
+                        <input type="hidden" id="usuarioId">
+                        <input type="hidden" id="fotoActual">
+                        <label class="col-12 col-md-3 m-0">
+                            <span class="form-label fw-semibold d-block">Nombre</span>
+                            <input type="text" class="form-control" id="nombre" placeholder="Ej. Ana López">
+                        </label>
+                        <label class="col-12 col-md-3 m-0">
+                            <span class="form-label fw-semibold d-block">Correo</span>
+                            <input type="email" class="form-control" id="correo" placeholder="ana@murostaff.com">
+                        </label>
+                        <label class="col-12 col-md-3 m-0">
+                            <span class="form-label fw-semibold d-block">Estado del muro</span>
+                            <input type="text" class="form-control" id="estadoMuro" placeholder="En turno / En campo">
+                        </label>
+                        <span class="col-12 col-md-3 d-flex gap-2">
+                            <button type="button" id="btnGuardar" class="btn btn-success fw-semibold flex-grow-1" onclick="guardarUsuario()">Guardar</button>
+                            <button type="button" id="btnLimpiar" class="btn btn-outline-secondary fw-semibold" onclick="limpiarFormulario()">Limpiar</button>
+                        </span>
+                    </fieldset>
+                </form>
+            </article>
+        </section>
+
+        <section aria-label="Muro de tarjetas de trabajadores">
+            <header class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <section class="d-flex align-items-center gap-2">
+                    <h2 class="h5 fw-bold text-primary m-0">Muro de Trabajadores</h2>
+                    <span id="contadorUsuarios" class="badge bg-primary">0</span>
+                </section>
+                <label class="m-0" style="min-width: 220px;">
+                    <input type="text" id="buscarUsuario" class="form-control form-control-sm" placeholder="Buscar por nombre o correo..." onkeyup="mostrarUsuarios()">
+                </label>
+            </header>
+            <section id="contenedorCards" class="row g-4"></section>
+        </section>
+    </main>
+
+    <footer class="container-fluid bg-primary text-white py-3 text-center mt-auto">
+        <small>MuroStaff &copy; 2026 - Gestión de personal con ReqRes API</small>
+    </footer>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
